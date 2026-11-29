@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>조이로지스</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="logo/mark.svg" type="image/svg+xml">
+<meta name="description" content="중국 수입부터 보세창고, 3PL 창고 입고까지 직영으로 한 번에. 조이로지스">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Rajdhani:wght@600;700&display=swap">
+<style>
+/* 레이아웃: 첫 화면은 '중국 → 보세창고 → 3PL' 경로 선 하나가 주인공(상자가 한 번 지나감). 아래는 섹션마다 다른 짜임: 숫자 비교 → 비대칭 타일 → 고정 제목+순서 → 줄 목록 → 흐르는 채널 → 질문 → 문의
+   모서리 규칙: 단추 완전 둥금, 타일 20px, 입력칸 12px */
+:root{
+  --bg:#F5F6F6;
+  --surface:#FFFFFF;
+  --ink:#17191C;
+  --sub:#5E646C;
+  --line:#DFE2E0;
+  --accent:#08788C;
+  --accent-tint:#E2F1F4;
+  --grey:#9D9D9C;
+  --mark-grey:#9D9D9C;
+  --on-accent:#FFFFFF;
+  --font:"Pretendard Variable","Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121417;--surface:#1A1D21;--ink:#ECEEF0;--sub:#A0A6AE;--line:#2C3036;--accent:#3DB3C9;--accent-tint:#123139;--on-accent:#061A1F;--grey:#7E8183;--mark-grey:#C9CBCC;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121417;--surface:#1A1D21;--ink:#ECEEF0;--sub:#A0A6AE;--line:#2C3036;--accent:#3DB3C9;--accent-tint:#123139;--on-accent:#061A1F;--grey:#7E8183;--mark-grey:#C9CBCC;color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.7;word-break:keep-all;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+.wrap{max-width:1200px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;text-wrap:balance;letter-spacing:-.035em;font-weight:900}
+p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;height:54px;padding:0 28px;border-radius:999px;font:700 16px/1 var(--font);border:0;cursor:pointer;background:var(--accent);color:var(--on-accent);transition:transform .2s cubic-bezier(.16,1,.3,1),filter .2s;white-space:nowrap}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:scale(.98)}
+.btn.quiet{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.quiet:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn.small{height:42px;padding:0 20px;font-size:15px}
+
+/* 머리 */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent}
+header .wrap{display:flex;align-items:center;gap:36px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Rajdhani,"Arial Narrow",sans-serif;font-size:25px;letter-spacing:1px;line-height:1}
+.logo svg{flex:none;height:30px;width:auto}
+.logo b{font-weight:700;color:var(--accent)}
+.logo span{font-weight:600;color:var(--mark-grey)}
+nav{display:flex;gap:30px;margin-left:auto}
+nav a{font-size:15px;color:var(--sub);font-weight:500}
+nav a:hover{color:var(--ink)}
+@media (max-width:900px){nav{display:none}header .btn{margin-left:auto}}
+
+/* 첫 화면 */
+.hero{padding-block:88px 96px}
+.hero h1{font-size:clamp(38px,6.2vw,76px);line-height:1.12;max-width:15em}
+.hero .sub{margin-top:24px;font-size:19px;color:var(--sub);max-width:30em}
+.hero .cta{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap}
+
+.route{margin-top:88px;position:relative}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);position:relative;z-index:1}
+.stops li{text-align:center;padding:0 12px;min-width:0}
+.stops .pin{width:22px;height:22px;border-radius:50%;margin:0 auto;background:var(--bg);border:4px solid var(--ink)}
+.stops li:last-child .pin{border-color:var(--accent);background:var(--accent)}
+.stops .where{margin-top:22px;font-size:clamp(22px,2.6vw,32px);font-weight:900;letter-spacing:-.04em}
+.stops li:last-child .where{color:var(--accent)}
+.stops p{margin-top:6px;font-size:15px;color:var(--sub)}
+.track{position:absolute;top:9px;left:16.666%;right:16.666%;height:4px;background:var(--line);border-radius:2px}
+.track .fill{position:absolute;inset:0;background:var(--ink);transform-origin:left;border-radius:2px;animation:fill 2.2s cubic-bezier(.65,0,.35,1) .3s both}
+.track .rider{position:absolute;inset:0;animation:ride 2.2s cubic-bezier(.65,0,.35,1) .3s both;pointer-events:none}
+.track .box{position:absolute;right:-17px;top:-30px;width:34px;height:26px;border-radius:3px;background:#C98A4B;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12)}
+.track .box::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:6px;margin-left:-3px;background:rgba(255,255,255,.35)}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes ride{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.route-note{margin-top:40px;text-align:center;font-size:15px;color:var(--sub)}
+.route-note b{color:var(--ink)}
+@media (max-width:720px){
+  .hero{padding-block:56px 64px}
+  .route{margin-top:56px}
+  .track{display:none}
+  .stops{grid-template-columns:1fr;gap:0;border-left:3px solid var(--line);margin-left:9px}
+  .stops li{text-align:left;padding:0 0 28px 26px;position:relative}
+  .stops li:last-child{padding-bottom:0}
+  .stops .pin{position:absolute;left:-12.5px;top:6px;margin:0}
+  .stops .where{margin-top:0}
+  .route-note{text-align:left}
+}
+
+/* 공통 */
+.sec{padding-block:120px}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(30px,4.2vw,50px);line-height:1.22}
+.sec .lede{margin-top:18px;font-size:18px;color:var(--sub);max-width:34em}
+@media (max-width:720px){.sec{padding-block:80px}}
+
+/* 한 번에: 숫자 비교 */
+.versus{margin-top:64px;display:grid;grid-template-columns:1fr auto 1fr;gap:48px;align-items:end}
+.vs-side{min-width:0}
+.vs-num{font-size:clamp(96px,14vw,176px);font-weight:900;line-height:.9;letter-spacing:-.06em}
+.vs-side.before .vs-num{color:var(--grey);opacity:.55}
+.vs-side.after .vs-num{color:var(--accent)}
+.vs-cap{margin-top:16px;font-size:18px;font-weight:700}
+.vs-side.before .vs-cap{color:var(--sub)}
+.vs-list{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.vs-list span{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--sub)}
+.vs-side.after .vs-list span{background:var(--accent-tint);border-color:transparent;color:var(--accent);font-weight:700}
+.vs-mid{font-size:40px;color:var(--sub);font-weight:400;padding-bottom:70px}
+@media (max-width:860px){.versus{grid-template-columns:1fr;gap:40px}.vs-mid{display:none}}
+
+/* 직영: 비대칭 타일 */
+.tiles{margin-top:64px;display:grid;grid-template-columns:1.35fr 1fr;grid-template-rows:auto auto;gap:16px}
+.tile{border-radius:20px;padding:40px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.tile h3{font-size:26px;line-height:1.3}
+.tile p{color:var(--sub);font-size:16px}
+.tile.main{grid-row:span 2;background:var(--accent);color:var(--on-accent);justify-content:flex-end;min-height:420px;position:relative;overflow:hidden}
+.tile.main h3{font-size:clamp(30px,3.6vw,44px);line-height:1.2}
+.tile.main p{color:color-mix(in srgb,var(--on-accent) 80%,transparent);max-width:26em;font-size:17px}
+.tile.main::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 79px,color-mix(in srgb,var(--on-accent) 10%,transparent) 79px 80px),repeating-linear-gradient(0deg,transparent 0 79px,color-mix(in srgb,var(--on-accent) 10%,transparent) 79px 80px);mask-image:linear-gradient(to bottom,#000,transparent 75%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 75%);pointer-events:none}
+.tile.main>*{position:relative}
+.tile.plain{background:var(--surface);border:1px solid var(--line)}
+.tile.tint{background:var(--accent-tint)}
+.tile .k{font-size:14px;font-weight:700;color:var(--accent)}
+@media (max-width:860px){.tiles{grid-template-columns:1fr}.tile.main{grid-row:auto;min-height:320px}.tile{padding:28px}}
+
+/* 진행 순서: 고정 제목 + 순서 */
+.flow{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px}
+.flow-head{position:sticky;top:120px;align-self:start}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{display:grid;grid-template-columns:72px 1fr;gap:20px;padding:30px 0;border-top:1px solid var(--line)}
+.steps li:last-child{border-bottom:1px solid var(--line)}
+.steps li::before{counter-increment:s;content:counter(s);font-size:44px;font-weight:900;line-height:1;letter-spacing:-.05em;color:var(--line)}
+.steps li.ours::before{color:var(--accent)}
+.steps h3{font-size:22px}
+.steps p{margin-top:6px;color:var(--sub);font-size:16px}
+@media (max-width:860px){.flow{grid-template-columns:1fr;gap:40px}.flow-head{position:static}.steps li{grid-template-columns:52px 1fr}.steps li::before{font-size:34px}}
+
+/* 서비스: 줄 목록 */
+.svc{margin-top:56px;display:grid}
+.svc-row{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:40px;padding:40px 0;border-top:1px solid var(--line);align-items:start}
+.svc-row:last-child{border-bottom:1px solid var(--line)}
+.svc-row h3{font-size:28px;line-height:1.25}
+.svc-row>p{color:var(--sub);font-size:16px;min-width:0}
+.svc-row ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.svc-row li{font-size:14px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+@media (max-width:860px){.svc-row{grid-template-columns:1fr;gap:14px;padding:30px 0}}
+
+/* 채널: 흐르는 띠 */
+.channels{padding-block:72px;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.channels h2{font-size:clamp(24px,3vw,34px);line-height:1.3}
+.marquee{margin-top:36px;display:flex;width:max-content;gap:0;animation:slide 38s linear infinite}
+.marquee span{font-size:clamp(28px,4vw,48px);font-weight:900;letter-spacing:-.04em;padding:0 32px;color:var(--ink);white-space:nowrap}
+.marquee span:nth-child(odd){color:var(--sub)}
+@keyframes slide{to{transform:translateX(-50%)}}
+.channels:hover .marquee{animation-play-state:paused}
+
+/* 질문 */
+.faq{margin-top:48px;display:grid;max-width:880px}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 0;font-weight:700;font-size:19px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:12px;height:12px;border-right:2.5px solid var(--sub);border-bottom:2.5px solid var(--sub);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s cubic-bezier(.16,1,.3,1)}
+details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+details p{padding:0 0 28px;color:var(--sub);max-width:40em}
+
+/* 문의 */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px}
+.c-left{min-width:0}
+.c-info{margin:40px 0 0;display:grid}
+.c-info div{display:grid;grid-template-columns:96px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);font-size:16px}
+.c-info dt{color:var(--sub)}
+.c-info dd{margin:0;font-weight:500}
+.tbd{color:var(--sub);font-weight:400}
+form{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:36px;display:grid;gap:20px;min-width:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:grid;gap:8px}
+.field label,legend{font-size:14px;font-weight:700}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px 14px;width:100%}
+input::placeholder,textarea::placeholder{color:color-mix(in srgb,var(--sub) 85%,transparent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+textarea{min-height:120px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+legend{padding:0;margin-bottom:10px}
+.chk{position:relative}
+.chk input{position:absolute;opacity:0;width:1px;height:1px}
+.chk span{display:inline-block;padding:9px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:500;cursor:pointer;background:var(--bg)}
+.chk input:checked + span{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+.chk input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+.help{font-size:13px;color:var(--sub)}
+.err{font-size:13px;color:#C2362F;min-height:1em}
+.form-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.form-msg{font-size:14px;font-weight:500;color:var(--accent)}
+@media (max-width:900px){.contact{grid-template-columns:1fr;gap:48px}}
+@media (max-width:560px){.row{grid-template-columns:1fr}form{padding:24px}}
+
+footer{border-top:1px solid var(--line);padding-block:40px 120px;font-size:14px;color:var(--sub)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer b{color:var(--ink);font-size:16px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .btn{width:100%}
+@media (max-width:900px){.dock{display:block}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="조이로지스 처음으로"><svg viewBox="0 0 222 140" aria-hidden="true"><defs><linearGradient id="jg" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="132"><stop offset="0" stop-color="#9ACDE0"/><stop offset=".45" stop-color="#3D9DB4"/><stop offset="1" stop-color="#0A8399"/></linearGradient></defs><g transform="translate(14,2)"><rect x="30" y="0" width="51" height="22" fill="#0A8399"/><path d="M70 0 V85 A33 33 0 0 1 4 85 V68" fill="none" stroke="url(#jg)" stroke-width="22"/><path d="M122 0 V85 A33 33 0 0 0 155 118 H196" fill="none" stroke="var(--mark-grey)" stroke-width="22"/></g></svg><b>JOY</b><span>LOGIS</span></a>
+    <nav aria-label="주요 메뉴">
+      <a href="#one">한 번에</a>
+      <a href="#direct">직영</a>
+      <a href="#flow">진행 순서</a>
+      <a href="#services">서비스</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </nav>
+    <a class="btn small" href="#contact">견적 문의</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <h1>중국에서 3PL 입고까지,<br>한 번에 맡기세요</h1>
+      <p class="sub">보세창고 반출부터 창고 입고까지 조이로지스가 직영으로 이어서 처리합니다.</p>
+      <div class="cta">
+        <a class="btn" href="#contact">견적 문의</a>
+        <a class="btn quiet" href="#flow">진행 순서 보기</a>
+      </div>
+
+      <div class="route" role="img" aria-label="화물 경로: 중국 현지 집하, 국내 보세창고 통관, 조이로지스 3PL 창고 입고">
+        <div class="track" aria-hidden="true"><span class="fill"></span><span class="rider"><i class="box"></i></span></div>
+        <ol class="stops">
+          <li><div class="pin"></div><h2 class="where">중국 현지</h2><p>집하, 검수, 선적</p></li>
+          <li><div class="pin"></div><h2 class="where">국내 보세창고</h2><p>반입, 수입 통관</p></li>
+          <li><div class="pin"></div><h2 class="where">조이로지스 3PL</h2><p>입고, 보관, 출고</p></li>
+        </ol>
+        <p class="route-note">세 구간 모두 <b>담당자 한 명</b>이 이어서 봅니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="one">
+    <div class="wrap">
+      <h2>구간마다 업체를 따로<br>찾지 않아도 됩니다</h2>
+      <p class="lede">업체가 바뀔 때마다 서류가 오가고 일정이 하루씩 밀립니다. 조이로지스는 처음부터 입고까지 한 창구로 진행합니다.</p>
+      <div class="versus">
+        <div class="vs-side before">
+          <div class="vs-num">5곳</div>
+          <p class="vs-cap">따로 맡기면 연락할 곳</p>
+          <div class="vs-list"><span>현지 포워더</span><span>관세사</span><span>보세창고</span><span>화물 운송사</span><span>3PL 창고</span></div>
+        </div>
+        <div class="vs-mid" aria-hidden="true">→</div>
+        <div class="vs-side after">
+          <div class="vs-num">1곳</div>
+          <p class="vs-cap">조이로지스에 맡기면</p>
+          <div class="vs-list"><span>조이로지스 담당자</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="direct">
+    <div class="wrap">
+      <h2>창고와 운송을<br>직접 운영합니다</h2>
+      <div class="tiles">
+        <div class="tile main">
+          <h3>재위탁 없는<br>직영 운영</h3>
+          <p>화물이 지금 어디 있는지 바로 확인하고, 문제가 생기면 다른 업체를 거치지 않고 바로 처리합니다.</p>
+        </div>
+        <div class="tile plain">
+          <span class="k">직영 3PL 창고</span>
+          <h3>입고부터 출고까지 우리 인력이 합니다</h3>
+          <p>입고 검수, 보관, 피킹, 포장, 출고를 직접 합니다.</p>
+        </div>
+        <div class="tile tint">
+          <span class="k">직접 운송</span>
+          <h3>통관이 끝나면 바로 반출합니다</h3>
+          <p>보세창고에서 기다리지 않고 우리 창고로 옮깁니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="flow">
+    <div class="wrap flow">
+      <div class="flow-head">
+        <h2>공장 출고부터<br>주문 배송까지</h2>
+        <p class="lede">필요한 단계만 골라 맡기셔도 됩니다.</p>
+      </div>
+      <ol class="steps">
+        <li class="ours"><div><h3>현지 집하·검수</h3><p>공장과 도매처 물건을 모아 수량과 불량을 확인합니다.</p></div></li>
+        <li class="ours"><div><h3>국제 운송</h3><p>물량과 일정에 맞춰 해상 합짐(LCL), 컨테이너(FCL), 항공 중에서 고릅니다.</p></div></li>
+        <li class="ours"><div><h3>보세창고 반입·통관</h3><p>수입 신고를 하고 관세와 부가세를 정산합니다.</p></div></li>
+        <li class="ours"><div><h3>3PL 창고 입고</h3><p>입고 검수를 하고 옵션별 재고를 등록합니다.</p></div></li>
+        <li class="ours"><div><h3>주문 출고</h3><p>고객 택배, 쿠팡 물류센터 납품, 거래처 배송으로 내보냅니다.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <h2>맡길 수 있는 일</h2>
+      <p class="lede">하나만 맡겨도 되고, 묶어서 맡기면 구간 사이에 기다리는 시간이 줄어듭니다.</p>
+      <div class="svc">
+        <div class="svc-row">
+          <h3>중국 수입·포워딩</h3>
+          <p>중국 공장에서 국내 보세창고까지 화물을 들여오고 통관합니다.</p>
+          <ul><li>현지 집하·검수</li><li>해상 LCL·FCL</li><li>항공</li><li>수입 통관</li></ul>
+        </div>
+        <div class="svc-row">
+          <h3>3PL 풀필먼트</h3>
+          <p>직영 창고에 보관하다가 주문이 들어오면 포장해서 내보냅니다.</p>
+          <ul><li>입고 검수</li><li>옵션별 재고 관리</li><li>피킹·포장</li><li>오픈마켓 주문 출고</li></ul>
+        </div>
+        <div class="svc-row">
+          <h3>국내 운송·쿠팡 입고</h3>
+          <p>보세창고 반출부터 쿠팡 물류센터 납품까지 직접 운송합니다.</p>
+          <ul><li>보세창고 반출</li><li>로켓그로스 입고</li><li>밀크런</li><li>팔레트 운송</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="channels" aria-labelledby="ch">
+    <div class="wrap"><h2 id="ch">입고된 상품은 판매 채널로 바로 나갑니다</h2></div>
+    <div class="marquee" aria-hidden="true">
+      <span>쿠팡 로켓그로스</span><span>네이버 스마트스토어</span><span>G마켓</span><span>옥션</span><span>11번가</span><span>오늘의집</span><span>자사몰</span>
+      <span>쿠팡 로켓그로스</span><span>네이버 스마트스토어</span><span>G마켓</span><span>옥션</span><span>11번가</span><span>오늘의집</span><span>자사몰</span>
+    </div>
+    <p class="wrap" style="margin-top:24px;font-size:15px;color:var(--sub)">출고 채널: 쿠팡 로켓그로스, 네이버 스마트스토어, G마켓, 옥션, 11번가, 오늘의집, 자사몰</p>
+  </section>
+
+  <section class="sec" id="faq" style="border-top:0">
+    <div class="wrap">
+      <h2>자주 묻는 질문</h2>
+      <div class="faq">
+        <details open>
+          <summary>물량이 적어도 맡길 수 있나요?</summary>
+          <p>네. 다른 화주의 짐과 함께 싣는 합짐(LCL)으로 소량도 들여올 수 있습니다. 품목과 박스 수를 알려 주시면 운임을 계산해 드립니다.</p>
+        </details>
+        <details>
+          <summary>다른 포워더로 들여온 화물도 받아 주나요?</summary>
+          <p>네. 보세창고에 있는 화물을 반출해 조이로지스 창고로 입고할 수 있습니다. 필요한 단계만 따로 맡기셔도 됩니다.</p>
+        </details>
+        <details>
+          <summary>관세와 부가세는 얼마나 나오나요?</summary>
+          <p>품목 분류(HS코드)에 따라 세율이 다릅니다. 견적 문의 때 품목을 알려 주시면 예상 세금을 함께 알려 드립니다.</p>
+        </details>
+        <details>
+          <summary>쿠팡 로켓그로스 입고도 대신 해 주나요?</summary>
+          <p>네. 쿠팡 입고 기준에 맞춰 라벨과 포장을 하고 물류센터로 납품합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap contact">
+      <div class="c-left">
+        <h2>품목과 물량만<br>알려 주세요</h2>
+        <p class="lede">정확하지 않아도 됩니다. 담당자가 확인하고 견적을 드립니다.</p>
+        <dl class="c-info">
+          <div><dt>대표 전화</dt><dd><span class="tbd">확정 후 입력</span></dd></div>
+          <div><dt>이메일</dt><dd><span class="tbd">확정 후 입력</span></dd></div>
+          <div><dt>창고 주소</dt><dd><span class="tbd">확정 후 입력</span></dd></div>
+          <div><dt>운영 시간</dt><dd><span class="tbd">확정 후 입력</span></dd></div>
+        </dl>
+      </div>
+      <form id="quote" novalidate>
+        <div class="row">
+          <div class="field"><label for="q-name">회사명 / 성함</label><input id="q-name" name="name" placeholder="조이상사 김민수"><span class="err" id="e-name"></span></div>
+          <div class="field"><label for="q-tel">연락처</label><input id="q-tel" name="tel" inputmode="tel" placeholder="010-0000-0000"><span class="err" id="e-tel"></span></div>
+        </div>
+        <fieldset>
+          <legend>필요한 단계</legend>
+          <label class="chk" for="q-s1"><input type="checkbox" id="q-s1" name="svc" value="import" checked><span>중국 수입·통관</span></label>
+          <label class="chk" for="q-s2"><input type="checkbox" id="q-s2" name="svc" value="bonded"><span>보세창고 반출</span></label>
+          <label class="chk" for="q-s3"><input type="checkbox" id="q-s3" name="svc" value="3pl" checked><span>3PL 입고·출고</span></label>
+          <label class="chk" for="q-s4"><input type="checkbox" id="q-s4" name="svc" value="coupang"><span>쿠팡 입고</span></label>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="q-item">품목</label><input id="q-item" name="item" placeholder="전기 히팅패드"></div>
+          <div class="field"><label for="q-qty">물량</label><select id="q-qty" name="qty"><option>잘 모르겠음</option><option>1 CBM 미만</option><option>1-10 CBM</option><option>컨테이너 단위</option></select></div>
+        </div>
+        <div class="field"><label for="q-msg">문의 내용</label><textarea id="q-msg" name="msg" placeholder="출발 도시, 희망 입고일, 판매 채널"></textarea><span class="help">아는 만큼만 적어 주셔도 됩니다.</span></div>
+        <div class="form-foot">
+          <button class="btn" type="submit" id="q-send">견적 문의</button>
+          <p class="form-msg" id="q-out" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>조이로지스</b><br>사업자등록번호 <span class="tbd">확정 후 입력</span>, 대표 <span class="tbd">확정 후 입력</span></div>
+    <div>© 2026 조이로지스</div>
+  </div>
+</footer>
+
+<div class="dock"><a class="btn" href="#contact">견적 문의</a></div>
+
+<script>
+document.getElementById('quote').addEventListener('submit', function(e){
+  e.preventDefault();
+  var ok = true;
+  [['q-name','e-name','회사명이나 성함을 적어 주세요.'],['q-tel','e-tel','연락받을 번호를 적어 주세요.']].forEach(function(f){
+    var v = document.getElementById(f[0]).value.trim();
+    document.getElementById(f[1]).textContent = v ? '' : f[2];
+    if(!v) ok = false;
+  });
+  document.getElementById('q-out').textContent = ok ? '시안이라 실제로 접수되지 않습니다. 공개할 때 접수처를 연결합니다.' : '';
+});
+</script>
+
+</body></html>
